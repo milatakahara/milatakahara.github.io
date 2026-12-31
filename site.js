@@ -48,7 +48,7 @@ if (form) form.addEventListener('submit', e => {
     cola(topo, 'pedra-rosa', { x: sub ? '66%' : '58%', y: sub ? '22%' : '22%', s: '46px', cls: 'flutua so-desk' });
     cola(topo, 'estrela-azul', { x: '93%', y: sub ? '10%' : '8%', s: '64px', r: '14deg', cls: 'flutua' + (sub ? ' so-desk' : ''), xm: '86%', ym: '36%' });
     cola(topo, 'pedra-verde', { x: '88%', y: sub ? '20%' : '18%', s: '40px', cls: 'flutua so-desk' });
-    cola(topo, 'pedra-roxa', { x: sub ? '96%' : '64%', y: sub ? '70%' : '56%', s: '52px', cls: 'flutua so-desk' });
+    cola(topo, 'pedra-roxa', { x: sub ? '96%' : '43%', y: sub ? '70%' : '76%', s: '52px', cls: 'flutua so-desk' });
   }
   // Mosaico de fotos (início)
   const mos = document.querySelector('.mos');
