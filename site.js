@@ -50,7 +50,7 @@ if (form) form.addEventListener('submit', e => {
     const sub = topo.classList.contains('sub');
     cola(topo, { tipo: 'pedra-coracao', x: sub ? '58%' : '50%', y: sub ? '14%' : '10%', s: '120px', r: '-12deg', cls: 'flutua', xm: '80%', ym: sub ? '6%' : '3%' });
     cola(topo, { tipo: 'gatinho', x: sub ? '84%' : '86%', y: sub ? '4%' : '6%', s: '135px', r: '8deg', cls: 'flutua so-desk' });
-    cola(topo, { tipo: 'estrela-holo', x: sub ? '93%' : '95%', y: sub ? '56%' : '40%', s: '91px', r: '14deg', cls: 'flutua', xm: '84%', ym: sub ? '62%' : '36%' });
+    cola(topo, { tipo: 'estrela-holo', x: sub ? '93%' : '95%', y: sub ? '56%' : '40%', s: '91px', r: '14deg', cls: 'flutua' + (sub ? ' so-desk' : ''), xm: '84%', ym: sub ? '62%' : '36%' });
     cola(topo, { tipo: 'arco-iris', x: sub ? '62%' : '58%', y: sub ? '66%' : '52%', s: '125px', r: '-6deg', cls: 'flutua so-desk' });
     cola(topo, { tipo: 'pedra-gota', x: sub ? '46%' : '-2%', y: sub ? '76%' : '4%', s: '70px', r: '-18deg', cls: 'flutua', xm: sub ? '6%' : '80%', ym: sub ? '88%' : '74%' });
   }
