@@ -196,7 +196,7 @@ form small{display:block;font-size:14px;line-height:1.5;color:var(--ash)}form .e
 .two2,form{grid-template-columns:minmax(0,1fr)}form{padding:22px 18px}.big div{padding-right:16px}}
 
 /* Stickers decorativos (img/stickers, colocados pelo site.js) */
-.stk{position:absolute;z-index:2;width:var(--s,88px);height:auto;pointer-events:none;user-select:none;transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+img.stk.stk{position:absolute;z-index:2;width:var(--s,88px);height:auto;aspect-ratio:auto;border-radius:0;object-fit:contain;outline:0;margin:0;max-width:none;pointer-events:none;user-select:none;transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .s{position:relative}
 .s>.stk{top:var(--y,22px);left:max(-18px,calc(50% - 640px - var(--s,88px)*.75))}
 .s>.stk.dir{left:auto;right:max(-18px,calc(50% - 640px - var(--s,88px)*.75))}
@@ -215,6 +215,7 @@ form small{display:block;font-size:14px;line-height:1.5;color:var(--ash)}form .e
 @keyframes flutua{to{translate:0 -10px}}
 @media(max-width:820px){
   .stk{--s:60px!important}
+  .hero>.stk,.sub>.stk{left:var(--xm,var(--x));top:var(--ym,var(--y))}
   .s>.stk{top:10px}
   .s>.stk.baixo{bottom:10px}
   .pf li>.stk,.th article>.stk{--s:54px!important}
