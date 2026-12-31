@@ -29,3 +29,52 @@ if (form) form.addEventListener('submit', e => {
   const corpo = d.get('msg') + '\n\n' + d.get('nome') + (d.get('marca') ? '\n' + d.get('marca') : '');
   location.href = 'mailto:hello.milatakahara@gmail.com?subject=' + encodeURIComponent(d.get('assunto') + ' - ' + d.get('nome')) + '&body=' + encodeURIComponent(corpo);
 });
+/* Stickers: espalha os adesivos pelo topo, pelas bordas das seções e pelas fotos */
+{
+  const tipos = ['pedra-coracao', 'gatinho', 'arco-iris', 'pedra-estrela', 'morango', 'ursinho', 'estrela-holo', 'pedra-flor', 'borboleta', 'coelhinho', 'pedra-gota', 'cupcake', 'perola', 'unicornio', 'trevo', 'estrela-cromada', 'florzinha', 'pedra-redonda', 'coracao'];
+  let n = [...location.pathname].reduce((a, c) => a + c.charCodeAt(0), 0) % tipos.length;
+  const prox = () => tipos[n++ % tipos.length];
+  const cola = (onde, opc = {}) => {
+    if (!onde) return;
+    const im = document.createElement('img');
+    im.src = 'img/stickers/' + (opc.tipo || prox()) + '.svg';
+    im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.loading = 'lazy'; im.decoding = 'async';
+    im.className = 'stk' + (opc.cls ? ' ' + opc.cls : '');
+    for (const k of ['x', 'y', 's', 'r']) if (opc[k] != null) im.style.setProperty('--' + k, opc[k]);
+    onde.append(im);
+    return im;
+  };
+  // Topo de cada página
+  const topo = document.querySelector('.hero, .sub');
+  if (topo) {
+    const sub = topo.classList.contains('sub');
+    cola(topo, { tipo: 'pedra-coracao', x: sub ? '58%' : '50%', y: sub ? '14%' : '10%', s: '92px', r: '-12deg', cls: 'flutua' });
+    cola(topo, { tipo: 'gatinho', x: sub ? '84%' : '86%', y: sub ? '4%' : '6%', s: '104px', r: '8deg', cls: 'flutua so-desk' });
+    cola(topo, { tipo: 'estrela-holo', x: sub ? '93%' : '95%', y: sub ? '56%' : '40%', s: '70px', r: '14deg', cls: 'flutua' });
+    cola(topo, { tipo: 'arco-iris', x: sub ? '62%' : '58%', y: sub ? '66%' : '52%', s: '96px', r: '-6deg', cls: 'flutua so-desk' });
+    cola(topo, { tipo: 'pedra-gota', x: sub ? '46%' : '-2%', y: sub ? '76%' : '4%', s: '54px', r: '-18deg', cls: 'flutua' });
+  }
+  // Bordas das seções: um de cada lado, alternando em cima e embaixo
+  document.querySelectorAll('main > .s').forEach((s, i) => {
+    cola(s, { cls: i % 2 ? 'dir' : '', r: (i % 2 ? 12 : -10) + 'deg', s: '86px' });
+    cola(s, { cls: (i % 2 ? '' : 'dir') + ' baixo so-desk', r: (i % 2 ? -8 : 10) + 'deg', s: '74px' });
+  });
+  // Fotos e cards
+  document.querySelectorAll('.pic').forEach(p => {
+    cola(p, { x: '84%', y: '-5%', s: '96px', r: '10deg' });
+    cola(p, { x: '-4%', y: '82%', s: '82px', r: '-12deg' });
+  });
+  document.querySelectorAll('.mos').forEach(m => {
+    cola(m, { x: '30%', y: '-4%', s: '84px', r: '-10deg' });
+    cola(m, { x: '72%', y: '76%', s: '80px', r: '12deg' });
+  });
+  document.querySelectorAll('.duo').forEach(d => {
+    cola(d, { x: '-3%', y: '-5%', s: '88px', r: '-12deg' });
+    cola(d, { x: '92%', y: '88%', s: '80px', r: '10deg' });
+  });
+  document.querySelectorAll('.gal').forEach(g => {
+    [...g.children].forEach((li, i) => { if (i % 3 === 1) { li.classList.add('tem-stk'); cola(li, { r: (i % 2 ? 10 : -10) + 'deg', s: '78px' }); } });
+  });
+  document.querySelectorAll('.pf li').forEach((li, i) => { if (i % 3 === 0) cola(li, { r: (i % 2 ? 10 : -8) + 'deg' }); });
+  document.querySelectorAll('.th article').forEach((a, i) => cola(a, { r: (i % 2 ? 10 : -8) + 'deg' }));
+}
