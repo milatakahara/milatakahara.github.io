@@ -29,52 +29,38 @@ if (form) form.addEventListener('submit', e => {
   const corpo = d.get('msg') + '\n\n' + d.get('nome') + (d.get('marca') ? '\n' + d.get('marca') : '');
   location.href = 'mailto:hello.milatakahara@gmail.com?subject=' + encodeURIComponent(d.get('assunto') + ' - ' + d.get('nome')) + '&body=' + encodeURIComponent(corpo);
 });
-/* Stickers: espalha os adesivos pelo topo, pelas bordas das seções e pelas fotos */
+/* Stickers de strass: poucos, no topo e em algumas fotos */
 {
-  const tipos = ['pedra-coracao', 'gatinho', 'arco-iris', 'pedra-estrela', 'morango', 'ursinho', 'estrela-holo', 'pedra-flor', 'borboleta', 'coelhinho', 'pedra-gota', 'cupcake', 'perola', 'unicornio', 'trevo', 'estrela-cromada', 'florzinha', 'pedra-redonda', 'coracao'];
-  let n = [...location.pathname].reduce((a, c) => a + c.charCodeAt(0), 0) % tipos.length;
-  const prox = () => tipos[n++ % tipos.length];
-  const cola = (onde, opc = {}) => {
+  const cola = (onde, tipo, o) => {
     if (!onde) return;
     const im = document.createElement('img');
-    im.src = 'img/stickers/' + (opc.tipo || prox()) + '.svg';
+    im.src = 'img/stickers/' + tipo + '.webp';
     im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.loading = 'lazy'; im.decoding = 'async';
-    im.className = 'stk' + (opc.cls ? ' ' + opc.cls : '');
-    for (const k of ['x', 'y', 's', 'r', 'xm', 'ym']) if (opc[k] != null) im.style.setProperty('--' + k, opc[k]);
+    im.className = 'stk' + (o.cls ? ' ' + o.cls : '');
+    for (const k of ['x', 'y', 's', 'r', 'xm', 'ym']) if (o[k] != null) im.style.setProperty('--' + k, o[k]);
     onde.append(im);
-    return im;
   };
-  // Topo de cada página
+  // Topo
   const topo = document.querySelector('.hero, .sub');
   if (topo) {
     const sub = topo.classList.contains('sub');
-    cola(topo, { tipo: 'pedra-coracao', x: sub ? '58%' : '50%', y: sub ? '14%' : '10%', s: '120px', r: '-12deg', cls: 'flutua', xm: '80%', ym: sub ? '6%' : '3%' });
-    cola(topo, { tipo: 'gatinho', x: sub ? '84%' : '86%', y: sub ? '4%' : '6%', s: '135px', r: '8deg', cls: 'flutua so-desk' });
-    cola(topo, { tipo: 'estrela-holo', x: sub ? '93%' : '95%', y: sub ? '56%' : '40%', s: '91px', r: '14deg', cls: 'flutua' + (sub ? ' so-desk' : ''), xm: '84%', ym: sub ? '62%' : '36%' });
-    cola(topo, { tipo: 'arco-iris', x: sub ? '62%' : '58%', y: sub ? '66%' : '52%', s: '125px', r: '-6deg', cls: 'flutua so-desk' });
-    cola(topo, { tipo: 'pedra-gota', x: sub ? '46%' : '-2%', y: sub ? '76%' : '4%', s: '70px', r: '-18deg', cls: 'flutua', xm: sub ? '6%' : '80%', ym: sub ? '88%' : '74%' });
+    cola(topo, 'estrela-dourada', { x: sub ? '60%' : '52%', y: sub ? '12%' : '12%', s: '78px', r: '-10deg', cls: 'flutua', xm: '80%', ym: '4%' });
+    cola(topo, 'pedra-rosa', { x: sub ? '66%' : '58%', y: sub ? '22%' : '22%', s: '46px', cls: 'flutua so-desk' });
+    cola(topo, 'estrela-azul', { x: '93%', y: sub ? '10%' : '8%', s: '64px', r: '14deg', cls: 'flutua' + (sub ? ' so-desk' : ''), xm: '86%', ym: '36%' });
+    cola(topo, 'pedra-verde', { x: '88%', y: sub ? '20%' : '18%', s: '40px', cls: 'flutua so-desk' });
+    cola(topo, 'pedra-roxa', { x: sub ? '96%' : '64%', y: sub ? '70%' : '56%', s: '52px', cls: 'flutua so-desk' });
   }
-  // Bordas das seções: um de cada lado, alternando em cima e embaixo
-  document.querySelectorAll('main > .s').forEach((s, i) => {
-    cola(s, { cls: i % 2 ? 'dir' : '', r: (i % 2 ? 12 : -10) + 'deg', s: '112px' });
-    cola(s, { cls: (i % 2 ? '' : 'dir') + ' baixo so-desk', r: (i % 2 ? -8 : 10) + 'deg', s: '96px' });
-  });
-  // Fotos e cards
-  document.querySelectorAll('.pic').forEach(p => {
-    cola(p, { x: '84%', y: '-5%', s: '125px', r: '10deg' });
-    cola(p, { x: '-4%', y: '82%', s: '107px', r: '-12deg' });
-  });
-  document.querySelectorAll('.mos').forEach(m => {
-    cola(m, { x: '30%', y: '-4%', s: '109px', r: '-10deg' });
-    cola(m, { x: '72%', y: '76%', s: '104px', r: '12deg' });
-  });
-  document.querySelectorAll('.duo').forEach(d => {
-    cola(d, { x: '-3%', y: '-5%', s: '114px', r: '-12deg' });
-    cola(d, { x: '92%', y: '88%', s: '104px', r: '10deg' });
-  });
-  document.querySelectorAll('.gal').forEach(g => {
-    [...g.children].forEach((li, i) => { if (i % 3 === 1) { li.classList.add('tem-stk'); cola(li, { r: (i % 2 ? 10 : -10) + 'deg', s: '101px' }); } });
-  });
-  document.querySelectorAll('.pf li').forEach((li, i) => { if (i % 3 === 0) cola(li, { r: (i % 2 ? 10 : -8) + 'deg' }); });
-  document.querySelectorAll('.th article').forEach((a, i) => cola(a, { r: (i % 2 ? 10 : -8) + 'deg' }));
+  // Mosaico de fotos (início)
+  const mos = document.querySelector('.mos');
+  cola(mos, 'estrela-rosa', { x: '29%', y: '-5%', s: '84px', r: '-8deg' });
+  cola(mos, 'pedra-lilas', { x: '35%', y: '1%', s: '40px' });
+  cola(mos, 'estrela-vermelha', { x: '76%', y: '78%', s: '78px', r: '12deg' });
+  // Fotos da página Sobre
+  const duo = document.querySelector('.duo');
+  cola(duo, 'estrela-dourada', { x: '-2%', y: '-4%', s: '84px', r: '-12deg' });
+  cola(duo, 'pedra-azul', { x: '4%', y: '2%', s: '42px' });
+  cola(duo, 'estrela-rosa', { x: '93%', y: '90%', s: '72px', r: '10deg' });
+  // Marcas: uma pedrinha a cada 4 cards
+  const pedras = ['estrela-rosa', 'pedra-laranja', 'estrela-azul', 'pedra-rosa2', 'estrela-dourada'];
+  document.querySelectorAll('.pf li').forEach((li, i) => { if (i % 4 === 0) cola(li, pedras[(i / 4) % pedras.length], { s: '58px', r: (i % 8 ? 12 : -10) + 'deg' }); });
 }
